@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devise Voyageur - Convertisseur de Devises en Temps Réel</title>
+    <meta name="description"
+        content="Convertisseur de devises en temps réel pour voyageurs. Calculez rapidement les taux de change entre différentes monnaies avec une interface moderne et intuitive.">
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#3B82F6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Devise Voyageur">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                        <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <text x="12" y="16" text-anchor="middle" font-size="8" fill="currentColor">€$</text>
+                    </svg>
+                    <h1>Devise Voyageur</h1>
+                </div>
+                <p class="tagline">Convertisseur de devises en temps réel</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Currency Selection Card -->
+            <div class="card currency-selector-card">
+                <div class="card-header">
+                    <h2>Sélectionnez vos devises</h2>
+                    <div class="update-indicator" id="updateIndicator">
+                        <span class="pulse-dot"></span>
+                        <span class="update-text">Taux mis à jour</span>
+                    </div>
+                </div>
+
+                <div class="currency-selectors">
+                    <div class="currency-input-group">
+                        <label for="fromCurrency">De</label>
+                        <div class="select-wrapper">
+                            <select id="fromCurrency" class="currency-select">
+                                <option value="EUR">🇪🇺 EUR - Euro</option>
+                                <option value="USD">🇺🇸 USD - Dollar américain</option>
+                                <option value="GBP">🇬🇧 GBP - Livre sterling</option>
+                                <option value="JPY">🇯🇵 JPY - Yen japonais</option>
+                                <option value="CHF">🇨🇭 CHF - Franc suisse</option>
+                                <option value="CAD">🇨🇦 CAD - Dollar canadien</option>
+                                <option value="AUD">🇦🇺 AUD - Dollar australien</option>
+                                <option value="CNY">🇨🇳 CNY - Yuan chinois</option>
+                                <option value="INR">🇮🇳 INR - Roupie indienne</option>
+                                <option value="BRL">🇧🇷 BRL - Real brésilien</option>
+                                <option value="MXN">🇲🇽 MXN - Peso mexicain</option>
+                                <option value="ZAR">🇿🇦 ZAR - Rand sud-africain</option>
+                                <option value="SGD">🇸🇬 SGD - Dollar singapourien</option>
+                                <option value="HKD">🇭🇰 HKD - Dollar de Hong Kong</option>
+                                <option value="NOK">🇳🇴 NOK - Couronne norvégienne</option>
+                                <option value="SEK">🇸🇪 SEK - Couronne suédoise</option>
+                                <option value="DKK">🇩🇰 DKK - Couronne danoise</option>
+                                <option value="PLN">🇵🇱 PLN - Zloty polonais</option>
+                                <option value="THB">🇹🇭 THB - Baht thaïlandais</option>
+                                <option value="MYR">🇲🇾 MYR - Ringgit malaisien</option>
+                                <option value="QAR">🇶🇦 QAR - Riyal qatarien</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button class="swap-button" id="swapButton" aria-label="Inverser les devises">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7 16V4M7 4L3 8M7 4L11 8" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M17 8V20M17 20L21 16M17 20L13 16" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+
+                    <div class="currency-input-group">
+                        <label for="toCurrency">Vers</label>
+                        <div class="select-wrapper">
+                            <select id="toCurrency" class="currency-select">
+                                <option value="USD">🇺🇸 USD - Dollar américain</option>
+                                <option value="EUR">🇪🇺 EUR - Euro</option>
+                                <option value="GBP">🇬🇧 GBP - Livre sterling</option>
+                                <option value="JPY">🇯🇵 JPY - Yen japonais</option>
+                                <option value="CHF">🇨🇭 CHF - Franc suisse</option>
+                                <option value="CAD">🇨🇦 CAD - Dollar canadien</option>
+                                <option value="AUD">🇦🇺 AUD - Dollar australien</option>
+                                <option value="CNY">🇨🇳 CNY - Yuan chinois</option>
+                                <option value="INR">🇮🇳 INR - Roupie indienne</option>
+                                <option value="BRL">🇧🇷 BRL - Real brésilien</option>
+                                <option value="MXN">🇲🇽 MXN - Peso mexicain</option>
+                                <option value="ZAR">🇿🇦 ZAR - Rand sud-africain</option>
+                                <option value="SGD">🇸🇬 SGD - Dollar singapourien</option>
+                                <option value="HKD">🇭🇰 HKD - Dollar de Hong Kong</option>
+                                <option value="NOK">🇳🇴 NOK - Couronne norvégienne</option>
+                                <option value="SEK">🇸🇪 SEK - Couronne suédoise</option>
+                                <option value="DKK">🇩🇰 DKK - Couronne danoise</option>
+                                <option value="PLN">🇵🇱 PLN - Zloty polonais</option>
+                                <option value="THB">🇹🇭 THB - Baht thaïlandais</option>
+                                <option value="MYR">🇲🇾 MYR - Ringgit malaisien</option>
+                                <option value="QAR">🇶🇦 QAR - Riyal qatarien</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exchange-rate-display" id="exchangeRateDisplay">
+                    <div class="rate-info">
+                        <path d="M12 16V12M12 8H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <h3>Taux de change en temps réel</h3>
+                        <p>Les taux sont mis à jour automatiquement et proviennent de sources fiables. Ces taux sont
+                            indicatifs et peuvent varier légèrement selon les établissements financiers.</p>
+                    </div>
+                </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2025 Devise Voyageur - Données fournies par API de change</p>
+            <p class="footer-note">Les taux affichés sont à titre informatif uniquement</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p>Chargement des taux de change...</p>
+    </div>
+
+    <script src="app.js"></script>
+
+    <!-- PWA Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('✅ Service Worker enregistré:', registration);
+                    })
+                    .catch(error => {
+                        console.log('❌ Erreur Service Worker:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+
+</html>
